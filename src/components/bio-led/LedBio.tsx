@@ -8,7 +8,7 @@ type Props = {
   variant: LedVariant; verified?: boolean; primary?: string; accent?: string; motion?: boolean;
   sections: LedSection[]; featured?: LedLink | null; note?: string; interactive?: boolean; embedded?: boolean;
   onLink?: (item: LedLink, event: MouseEvent<HTMLAnchorElement>) => void;
-  status?: string | null;
+  status?: string | null; onRetry?: () => void;
 };
 
 const css = `
@@ -29,7 +29,7 @@ const css = `
 .bioled .bl-cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#110b0855,transparent 30%,#1a0c0810 55%,#18120f 100%),radial-gradient(ellipse at 15% 80%,#ff6a343f,transparent 48%);z-index:-3}
 .bioled .bl-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,#18120f 100%);z-index:2}
 .bioled .bl-smoke{position:absolute;inset:0;z-index:-2;overflow:hidden}
-.bioled .bl-smoke i{position:absolute;display:block;width:85%;height:80%;bottom:-40%;left:-22%;border-radius:50%;background:radial-gradient(ellipse,#ffcba038 0%,#f88a4726 30%,#ed6f2c14 46%,transparent 70%);animation:bl-smoke 11s ease-in-out infinite;opacity:.6}
+.bioled .bl-smoke i{position:absolute;display:block;width:85%;height:80%;bottom:-40%;left:-22%;border-radius:50%;background:radial-gradient(ellipse,#ffcba038 0%,#f88a4726 30%,#ed6f2c14 46%,transparent 70%);filter:blur(14px);animation:bl-smoke 11s ease-in-out infinite;opacity:.6}
 .bioled .bl-smoke i:nth-child(2){left:35%;bottom:-48%;animation-duration:14s;animation-delay:-6s}.bioled .bl-smoke i:nth-child(3){left:13%;bottom:-55%;animation-duration:13s;animation-delay:-3s}
 .bioled .bl-cover-light{position:absolute;inset:-30%;background:linear-gradient(115deg,transparent 38%,#ffd09a0b 47%,#ffac602c 50%,#fff2ce15 53%,transparent 61%);animation:bl-cover-light 10s ease-in-out infinite;z-index:1}
 .bioled .bl-cover-mark{position:absolute;top:17px;left:18px;color:#fff5e9;font-size:10px;letter-spacing:2px;font-weight:750;text-shadow:0 1px 7px #000;z-index:3}
@@ -69,7 +69,7 @@ const css = `
 .bioled .bl-feature .bl-mini svg{width:28px;height:28px}
 .bioled .bl-copy{min-width:0;flex:1}
 .bioled .bl-copy strong{display:block;font-size:13px;font-weight:700;line-height:1.28;overflow-wrap:anywhere}
-.bioled .bl-copy small{display:block;color:#b6a79a;font-size:11px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
+.bioled .bl-copy small{display:block;color:#b6a79a;font-size:10px;margin-top:3px;line-height:1.4;overflow-wrap:anywhere}
 .bioled .bl-feature .bl-copy strong{font-size:16px;font-weight:850}
 .bioled .bl-feature .bl-copy small{color:#51280e;font-weight:550}
 .bioled .bl-trailing{display:flex;align-items:center;gap:5px;flex:none;font-size:12px;font-weight:700;color:#ffad72;white-space:nowrap}
@@ -103,7 +103,7 @@ function Icon({ kind = "link" }: { kind?: LedLink["icon"] }) {
  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[kind]} /></svg>;
 }
 function Verified() {
- return <span className="bl-verify" role="img" aria-label="Perfil oficial Ronnei na Veia"><span className="bl-ring" aria-hidden="true"/><svg className="bl-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 14.8 4l3.7-.1.9 3.6 2.9 2.5-1.4 3.5.3 3.7-3.5 1.3-2.1 3-3.6-1.1-3.6 1.1-2.1-3-3.5-1.3.3-3.7L1.7 10l2.9-2.5.9-3.6L9.2 4Z" fill="#259bff" stroke="#87d0ff" strokeWidth=".7"/><path className="bl-check" d="m7.4 12.2 3.1 3.1 6-6.1" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.1"/></svg></span>;
+ return <span className="bl-verify" role="img" aria-label="Selo visual de perfil Ronnei na Veia"><span className="bl-ring" aria-hidden="true"/><svg className="bl-badge" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6 14.8 4l3.7-.1.9 3.6 2.9 2.5-1.4 3.5.3 3.7-3.5 1.3-2.1 3-3.6-1.1-3.6 1.1-2.1-3-3.5-1.3.3-3.7L1.7 10l2.9-2.5.9-3.6L9.2 4Z" fill="#259bff" stroke="#87d0ff" strokeWidth=".7"/><path className="bl-check" d="m7.4 12.2 3.1 3.1 6-6.1" fill="none" stroke="#fff" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.1"/></svg></span>;
 }
 export function safeBioHref(value?: string | null): string | null {
  const v = String(value ?? "").trim();
@@ -125,7 +125,7 @@ export function LedBio(props: Props) {
  <header className="bl-profile">{props.variant === "cinematic" ? <div className="bl-cover" aria-hidden="true">{props.cover ? <img src={props.cover} alt="" decoding="async" /> : null}<div className="bl-smoke"><i/><i/><i/></div><div className="bl-cover-light"/><span className="bl-cover-mark">{props.title.toUpperCase()}</span></div> : null}<span className="bl-avatar">{props.avatar ? <img src={props.avatar} alt={props.title} decoding="async"/> : props.title.slice(0,1)}</span><h1>{props.title}{props.verified ? <Verified/> : null}</h1>{props.description ? <p>{props.description}</p> : null}</header>
  {props.featured ? <Row item={props.featured} featured onLink={props.onLink} interactive={props.interactive}/> : null}
  {props.note && props.featured ? <div className="bl-note">{props.note}</div> : null}
- {props.status ? <p className="bl-status" role="status">{props.status}</p> : null}
+ {props.status ? <div className="bl-status" role="status">{props.status}{props.onRetry ? <button type="button" onClick={props.onRetry} style={{display:"block",margin:"8px auto 0",padding:"7px 12px",border:"1px solid #b7784a",borderRadius:8,background:"#352219",color:"#ffb77b",cursor:"pointer"}}>Tentar novamente</button> : null}</div> : null}
  {props.sections.filter(s => s.items.length).map(section => <section key={section.title}><h2 className="bl-section">{section.title}</h2><div className="bl-links">{section.items.map(item => <Row key={item.id} item={item} onLink={props.onLink} interactive={props.interactive}/>)}</div></section>)}
  <footer className="bl-footer">Powered by <b>Fidelize</b></footer></div></div></div>;
 }

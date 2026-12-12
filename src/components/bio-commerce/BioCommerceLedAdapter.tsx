@@ -56,26 +56,22 @@ function click(props: Props, item: LedLink) {
 function RonneiLed(props: Props) {
  const links = activeLinks(props.data);
  const community = links.find(l => /comunidade gratuita/i.test(String(l.label ?? "")));
+ const student = links.find(l => /área de membros|sou aluno|acessar minha conta/i.test(String(l.label ?? "")));
  const catalog = useRonneiBioCatalog(community ? hrefOf(community) : null);
- const listed = catalog.sections.flatMap(s => s.items);
- // Retain existing links while the catalog loads or is unavailable.
- const hasEbook = listed.some(l => l.id === "ee1a776c-6c7d-4a88-a980-7e671ad8d4fb" && l.href);
- const hasCommunity = listed.some(l => l.id === "2e84a32b-a391-4310-a784-68b286c6460e" && l.href);
- const existing = links.filter(l => {
-   if (hasCommunity && community?.id === l.id) return false;
-   if (hasEbook && /e.?book/i.test(String(l.label ?? "")) && /^https:\/\/ronneinaveia\.com\.br\/?$/i.test(String(l.url ?? ""))) return false;
-   return true;
- }).map(toLink);
- const details: LedLink[] = [
-   { id:"ronnei-fvp-details",title:"Conheça o FreePass",icon:"infinity",href:"https://ronneinaveia.com.br/fvp" },
-   { id:"ronnei-site",title:"Site oficial",icon:"site",href:"https://ronneinaveia.com.br/" },
- ];
- const sections: LedSection[] = [...catalog.sections,{title:"Links oficiais",items:[...details,...existing]}];
+ // The approved page deliberately has only two secondary links. Original
+ // saved social links remain in the database and are not deleted.
+ const sections: LedSection[] = [...catalog.sections,{title:"Acesse também",items:[
+  {id:"ronnei-site",title:"Site oficial",description:"Conheça o Ronnei na Veia",icon:"site",href:"https://ronneinaveia.com.br/"},
+  {id:student?.id || "ronnei-student",title:"Já sou aluno",description:"Acessar minha conta",icon:"account",href:(student && hrefOf(student)) || "https://ronneinaveia.com.br/login"},
+ ]}];
  const p = profile(props);
- return <LedBio {...p} verified title={p.title}
-   cover={p.cover || "https://ronneinaveia.com.br/media/espeto-imparavel-hero.webp"}
+ return <LedBio {...p} verified title="Ronnei na Veia"
+   description="Cursos, receitas e negócios na brasa."
+   avatar="/media/ronnei-bio/perfil.webp"
+   cover="/media/ronnei-bio/brasa.webp"
    featured={catalog.featured} sections={sections} status={catalog.status}
-   note="Pagamento único. Acesso ao acervo e aos futuros conteúdos incluídos."
+   onRetry={catalog.state==="error"?catalog.retry:undefined}
+   note="Pagamento único. Acesso vitalício, sem mensalidade."
    onLink={(item,event) => { click(props,item); if(item.href) event.currentTarget.href = withBioAttribution(item.href); }}
  />;
 }
