@@ -10,6 +10,8 @@ export type BioCommercePresetId =
   | "clean-health"
   | "executive-pro"
   | "creator-ember"
+  | "bio-led"
+  | "bio-led-cinematic"
   | "v4-food-table"
   | "v4-beauty-atelier"
   | "v4-beauty-serene"
@@ -192,6 +194,20 @@ export const BIO_COMMERCE_PRESETS: BioCommercePreset[] = [
     primary: "#ff6500", accent: "#f04424", background: "#100a08", text: "#fff8f3", button_style: "solid", rounded: "lg",
     layout: "editorial", hero_style: "immersive", card_style: "elevated", background_effect: "ambient", font_style: "bold",
     content_width: "comfortable", motion: "smooth", motion_intensity: "low", product_style: "editorial", social_style: "icons",
+  },
+  {
+    preset_id: "bio-led", niche_id: "education", label: "Bio LED", niche: "Criadores / Cursos",
+    description: "Árvore de links compacta com contorno LED e botões luminosos. Recomendada para links comuns.",
+    primary: "#ff6500", accent: "#f04424", background: "#100a08", text: "#fff8f3", button_style: "solid", rounded: "lg",
+    layout: "classic", hero_style: "brand", card_style: "elevated", background_effect: "ambient", font_style: "bold",
+    content_width: "compact", motion: "smooth", motion_intensity: "low", product_style: "editorial", social_style: "icons",
+  },
+  {
+    preset_id: "bio-led-cinematic", niche_id: "education", label: "Bio LED Cinematic", niche: "Criadores / Cursos",
+    description: "Árvore de links com capa cinematográfica, perfil centralizado e reflexos. Recomendada para links comuns.",
+    primary: "#ff6500", accent: "#f04424", background: "#100a08", text: "#fff8f3", button_style: "solid", rounded: "lg",
+    layout: "classic", hero_style: "immersive", card_style: "elevated", background_effect: "ambient", font_style: "bold",
+    content_width: "compact", motion: "smooth", motion_intensity: "low", product_style: "editorial", social_style: "icons",
   },
   // V4: opt-in. Presets antigos e paginas exclusivas nao sofrem migracao automatica.
   {
