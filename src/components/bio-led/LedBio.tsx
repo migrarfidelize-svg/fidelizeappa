@@ -37,9 +37,9 @@ const css = `
 @keyframes bl-drift{from{transform:scale(1.01) translate(-1%,0)}to{transform:scale(1.09) translate(1%,-1%)}}
 @keyframes bl-smoke{0%{transform:translate(0,15%) scale(.75);opacity:0}25%{opacity:.72}70%{opacity:.45}100%{transform:translate(16%,-100%) scale(1.4);opacity:0}}
 @keyframes bl-cover-light{0%,22%{transform:translateX(-75%);opacity:0}28%{opacity:1}63%{transform:translateX(75%);opacity:1}70%,100%{transform:translateX(75%);opacity:0}}
-.bioled .bl-avatar{width:72px;height:72px;margin:auto;display:grid;place-items:center;border-radius:50%;padding:2px;background:#e88e52;box-shadow:0 0 0 5px #f78b4412;position:relative;font-size:25px;font-weight:800;overflow:hidden;color:#251205}
-.bioled--cinematic .bl-avatar{width:90px;height:90px;margin:-46px auto 0;z-index:4;padding:3px;background:linear-gradient(140deg,#ffdab2,var(--led-primary) 40%,#61301c 70%,#ffb276);box-shadow:0 0 0 4px #18120f,0 0 22px #f9843e48,0 5px 13px #0008}
-.bioled .bl-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 37%;border:2px solid #17110d;border-radius:50%}
+.bioled .bl-avatar{width:72px;height:72px;margin:auto;display:block;text-align:center;line-height:68px;border-radius:50%;padding:2px;background:#e88e52;box-shadow:0 0 0 5px #f78b4412;position:relative;font-size:25px;font-weight:800;overflow:hidden;color:#251205}
+.bioled--cinematic .bl-avatar{width:90px;height:90px;margin:-46px auto 0;z-index:4;padding:3px;line-height:84px;background:linear-gradient(140deg,#ffdab2,var(--led-primary) 40%,#61301c 70%,#ffb276);box-shadow:0 0 0 4px #18120f,0 0 22px #f9843e48,0 5px 13px #0008}
+.bioled .bl-avatar img{display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 37%;border:2px solid #17110d;border-radius:50%}
 .bioled .bl-profile h1{display:flex;align-items:center;justify-content:center;gap:7px;font-size:24px;line-height:1.2;margin:12px 0 5px;letter-spacing:-.85px;font-weight:800;overflow-wrap:anywhere}
 .bioled .bl-profile p{color:#c4b7ac;font-size:13px;padding:0 4px;margin:0}
 .bioled .bl-verify{width:22px;height:22px;display:inline-flex;position:relative;flex:none;align-items:center;justify-content:center;isolation:isolate}
@@ -83,7 +83,7 @@ const css = `
 .bioled .bl-footer b{color:#d9c5b4}
 @media(hover:hover){.bioled .bl-row:is(a):hover{border-color:#d58a52;transform:translateY(-1px)}}
 @media(min-width:600px){.bioled{padding-top:36px}.bioled--embedded{padding-top:9px}.bioled .bl-inside{padding-inline:19px}.bioled .bl-cover{margin-inline:-19px;height:174px}}
-@media(max-width:350px){.bioled{padding:12px 8px 24px}.bioled .bl-inside{padding-inline:10px}.bioled .bl-cover{margin-inline:-10px;height:140px}.bioled .bl-row{gap:7px;padding:9px 7px}.bioled .bl-mini,.bioled .bl-thumb{width:35px;height:35px;flex-basis:35px}.bioled .bl-copy strong{font-size:12px}.bioled .bl-feature .bl-copy strong{font-size:14px}.bioled .bl-feature .bl-mini{width:35px;height:35px;flex-basis:35px}.bioled .bl-feature .bl-trailing{font-size:12px}.bioled .bl-trailing{gap:3px}.bioled .bl-profile h1{font-size:22px}}
+@media(max-width:350px){.bioled--cinematic .bl-avatar{width:82px;height:82px;margin-top:-42px;line-height:76px}.bioled{padding:12px 8px 24px}.bioled .bl-inside{padding-inline:10px}.bioled .bl-cover{margin-inline:-10px;height:140px}.bioled .bl-row{gap:7px;padding:9px 7px}.bioled .bl-mini,.bioled .bl-thumb{width:35px;height:35px;flex-basis:35px}.bioled .bl-copy strong{font-size:12px}.bioled .bl-feature .bl-copy strong{font-size:14px}.bioled .bl-feature .bl-mini{width:35px;height:35px;flex-basis:35px}.bioled .bl-feature .bl-trailing{font-size:12px}.bioled .bl-trailing{gap:3px}.bioled .bl-profile h1{font-size:22px}}
 .bioled--still *,.bioled--still *:before,.bioled--still *:after{animation:none!important;transition:none!important}
 .bioled--still .bl-ring,.bioled--still .bl-cover-light,.bioled--still .bl-row:after{display:none}
 @media(prefers-reduced-motion:reduce){.bioled *,.bioled *:before,.bioled *:after{animation:none!important;transition:none!important}.bioled .bl-ring,.bioled .bl-cover-light,.bioled .bl-row:after{display:none}}
