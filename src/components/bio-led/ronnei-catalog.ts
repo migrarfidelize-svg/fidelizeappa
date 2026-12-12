@@ -39,9 +39,20 @@ export const getRonneiPublicCatalog = createServerFn({ method:"GET" })
     catch(e) { console.warn("[Ronnei bio] public catalog:", e instanceof Error ? e.message : "unavailable"); throw new Error("Catalog unavailable"); }
   });
 
+// Enable only the six provisioned products. New catalog items retain the
+// existing authenticated checkout until their hosted links are registered.
+const hostedProducts = new Set([
+  "course:1fdd2ab6-0e0a-4c09-b854-60f5a2c69a6c",
+  "course:1dc0c18e-da9d-4bf9-a245-a10bfd621a6d",
+  "course:a804aae0-baaf-42f5-97cf-15a79b4eb45f",
+  "ebook:ee1a776c-6c7d-4a88-a980-7e671ad8d4fb",
+  "ebook:ecc09456-2d60-4431-bf55-4d60ce769844",
+  "ebook:0b16130a-3da0-4016-a5e5-ecfa0ac38117",
+]);
 function purchase(id: string, kind: "course" | "ebook") {
-  // The currently deployed checkout requires authentication. Preserve its
-  // product intent through login; never redirect to an unimplemented guest flow.
+  if (hostedProducts.has(kind + ":" + id)) {
+    return ORIGIN + "/checkout?product=" + encodeURIComponent(id) + "&type=" + kind;
+  }
   const intent = "/app?buy=" + encodeURIComponent(id) + "&type=" + kind;
   return ORIGIN + "/login?redirectTo=" + encodeURIComponent(intent);
 }
