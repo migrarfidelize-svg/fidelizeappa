@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { BioCommerceLedAdapter, ledVariant } from "./BioCommerceLedAdapter";
 import {
   BioCommerceLanding as BioCommerceLandingV12,
   type BioCommerceBlockData,
@@ -114,6 +115,9 @@ export function BioCommerceLanding(props: {
 }) {
   const rootRef = useRef<HTMLDivElement>(null);
   useInstagramWebViewStability(rootRef);
+
+  const selectedLed = ledVariant(props.data);
+  if (selectedLed) return <BioCommerceLedAdapter data={props.data} slug={props.slug} variant={selectedLed} embedded={props.embedded} interactive={props.interactive} />;
 
   return (
     <div ref={rootRef} className="bc-v13-runtime">
